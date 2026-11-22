@@ -9,12 +9,11 @@ in
     "fonts"
     "ghostty"
     "idea"
-    "mole"
   ];
 
   home = {
     username = "david";
     homeDirectory = "/Users/david";
-    packages = with pkgs; [ whisky ];
+    packages = with pkgs; [ mole ];
   };
 }
