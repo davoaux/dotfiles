@@ -41,12 +41,6 @@
         };
       };
 
-      command-aliases = {
-        # markdown aliases
-        todo-date-header = ''insert-output printf '# %s\n\n' "$(date +%Y-%m-%d)"'';
-        todo = "insert-output printf '- [ ] ";
-      };
-
       keys.normal = {
         "F5" = ":toggle-option whitespace.render all none";
 
@@ -54,6 +48,17 @@
         down = "no_op";
         left = "no_op";
         right = "no_op";
+
+        # task file commands
+        t = {
+          t = ":insert-output printf -- '- [ ] '";
+          d = ":insert-output printf '# %%s\\n\\n' \"$(date +%%Y-%%m-%%d)\"";
+          c = [
+            "extend_line_below"
+            ":pipe awk '{ if (index($0, \"[ ]\")) sub(/\\[ \\]/, \"[x]\"); else if (index($0, \"[x]\")) sub(/\\[x\\]/, \"[ ]\"); else if (index($0, \"[X]\")) sub(/\\[X\\]/, \"[ ]\"); print }'"
+            "collapse_selection"
+          ];
+        };
 
         space = {
           q = ":buffer-close";
