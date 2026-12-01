@@ -10,7 +10,8 @@
     package = with pkgs; if stdenv.hostPlatform.isDarwin then ghostty-bin else ghostty;
 
     settings = {
-      theme = "dark:Nvim Dark,light:Alabaster";
+      theme = "Gruvbox Dark";
+      # theme = "dark:Gruvbox Dark,light:Alabaster";
       font-family = "Berkeley Mono";
       font-size = 14;
 

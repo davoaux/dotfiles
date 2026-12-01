@@ -43,8 +43,7 @@
       );
       homeConfigurations = {
         "tiramisu" = mkHome "arch";
-        # TODO: replace with the work laptop hostname (`hostname -s`)
-        "TBD" = mkHome "work-laptop";
+        "K640XDJW5J" = mkHome "work-laptop";
         "flat" = mkHome "desktop";
       };
     };

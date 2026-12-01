@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
   programs.git = {
@@ -7,7 +7,7 @@
     settings = {
       user = {
         name = "David Ruiz";
-        email = "ruiz.6789@gmail.com";
+        email = lib.mkDefault "ruiz.6789@gmail.com";
       };
 
       init.defaultBranch = "main";

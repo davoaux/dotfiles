@@ -1,5 +1,5 @@
-{ pkgs, ... }:
+{ pkgs, ... }: {}
 
-{
-  home.packages = [ pkgs.llm-agents.orca ];
-}
+# {
+#   home.packages = [ pkgs.llm-agents.orca ];
+# }

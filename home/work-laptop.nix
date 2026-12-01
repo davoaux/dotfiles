@@ -5,17 +5,15 @@ let
 in
 {
   imports = utils.modulesFrom [
-    "ai"
     "fonts"
     "ghostty"
     "idea"
-    "work"
+    "work" # all files within the module except git.nix are commented out
   ];
 
   home = {
-    # TODO: set once the work laptop is provisioned
-    username = "TBD";
-    homeDirectory = "/Users/TBD";
+    username = "druizaranda";
+    homeDirectory = "/Users/druizaranda";
     packages = with pkgs; [
       gh
     ];

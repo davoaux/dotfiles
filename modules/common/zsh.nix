@@ -86,6 +86,7 @@ in
         nixdev = "nix develop -c $SHELL \"$@\"";
         nixswitch = "home-manager switch --flake ${config.dotfiles.dir}#$(hostname -s)";
         projects = "cd \"$( (fd . ${projectsDirs} --max-depth 1; echo ${lib.escapeShellArg config.dotfiles.dir}) | fzf)\"";
+        todo = "hx ${homeDir}/TODO.md";
       };
 
   };

@@ -16,7 +16,8 @@
     ];
 
     settings = {
-      theme = "yo_light";
+      # theme = "yo_light";
+      theme = "gruvbox";
 
       editor = {
         cursorline = false;
@@ -38,6 +39,12 @@
             space = "·";
           };
         };
+      };
+
+      command-aliases = {
+        # markdown aliases
+        todo-date-header = ''insert-output printf '# %s\n\n' "$(date +%Y-%m-%d)"'';
+        todo = "insert-output printf '- [ ] ";
       };
 
       keys.normal = {
