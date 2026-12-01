@@ -18,6 +18,11 @@
 
     helix-vim.url = "github:chtenb/helix.vim";
     helix-vim.flake = false;
+
+    # Latest helix version in nixpkgs doesn't contain adaptive themes. We can
+    # remove this once a newer release from 25.07.1 is available, now we are
+    # tracking master.
+    helix.url = "github:helix-editor/helix";
   };
 
   outputs =

@@ -28,6 +28,10 @@ let
             mole = self.inputs.mole.packages.${final.stdenv.hostPlatform.system}.mole;
             # non-flake source tree, consumed as "${pkgs.helix-vim}/helix.idea.vim"
             helix-vim = self.inputs.helix-vim;
+            # helix master for adaptive themes + DEC 2031 support.
+            helix = self.inputs.helix.packages.${final.stdenv.hostPlatform.system}.helix;
+            # `theme` toggles Ghostty's light/dark mode (and Helix follows).
+            theme = final.callPackage ../pkgs/theme { };
           })
         ];
       };

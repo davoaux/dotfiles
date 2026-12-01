@@ -16,8 +16,10 @@
     ];
 
     settings = {
-      # theme = "yo_light";
-      theme = "gruvbox";
+      theme = {
+        light = "solarized_light";
+        dark = "solarized_dark";
+      };
 
       editor = {
         cursorline = false;

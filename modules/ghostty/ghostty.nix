@@ -1,5 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  themeFile = "${config.home.homeDirectory}/.config/ghostty/theme.conf";
+in
 {
   programs.ghostty = {
     enable = true;
@@ -10,8 +13,16 @@
     package = with pkgs; if stdenv.hostPlatform.isDarwin then ghostty-bin else ghostty;
 
     settings = {
-      theme = "Gruvbox Dark";
-      # theme = "dark:Gruvbox Dark,light:Alabaster";
+      theme = "light:iTerm2 Solarized Light,dark:iTerm2 Solarized Dark";
+
+      # theme.conf overrides this default setting
+      window-theme = "dark";
+
+      # Loaded after the theme and window-theme settings above, so the value
+      # written by the `theme` package wins. `?` suppresses the error before the
+      # file has been created.
+      config-file = "?${themeFile}";
+
       font-family = "Berkeley Mono";
       font-size = 14;
 
@@ -24,4 +35,8 @@
       ];
     };
   };
+
+  # Installs the `theme` util to switch the terminal theme without touching the
+  # system appearance
+  home.packages = [ pkgs.theme ];
 }
