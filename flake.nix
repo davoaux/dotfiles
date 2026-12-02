@@ -23,6 +23,8 @@
     # remove this once a newer release from 25.07.1 is available, now we are
     # tracking master.
     helix.url = "github:helix-editor/helix";
+    helix.inputs.nixpkgs.follows = "nixpkgs";
+    helix.inputs.rust-overlay.follows = "fff/rust-overlay";
   };
 
   outputs =
