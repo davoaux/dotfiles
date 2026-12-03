@@ -42,14 +42,13 @@
           self
           ;
       };
-      inherit (lib) mkHome;
+      inherit (lib) mkHome systems;
     in
     {
-      formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
+      formatter = nixpkgs.lib.genAttrs systems (
         system: nixpkgs.legacyPackages.${system}.nixfmt-tree
       );
       homeConfigurations = {
-        "tiramisu" = mkHome "arch";
         "K640XDJW5J" = mkHome "work-laptop";
         "flat" = mkHome "desktop";
       };

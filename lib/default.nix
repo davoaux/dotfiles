@@ -7,10 +7,12 @@
 let
   # attribute set containing the host profiles and their used system
   hostProfileToSystem = {
-    "arch" = "x86_64-linux";
     "desktop" = "aarch64-darwin";
     "work-laptop" = "aarch64-darwin";
   };
+
+  # systems needed by the profiles above
+  systems = nixpkgs.lib.unique (builtins.attrValues hostProfileToSystem);
 
   # Standalone home-manager configuration, built from the shared base
   # (home/home.nix) plus the host module (home/<hostProfile>.nix)
@@ -42,5 +44,5 @@ let
     };
 in
 {
-  inherit mkHome;
+  inherit mkHome systems;
 }
