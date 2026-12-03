@@ -17,6 +17,7 @@ in
     homeDirectory = "/Users/druizaranda";
     packages = with pkgs; [
       gh
+      nodejs
     ];
 
     # Trusts Cloudflare Gateway TLS inspection so Nix/Git (including  eval-time `builtins.fetchTree` fetches) avoids OpenSSL error 19.

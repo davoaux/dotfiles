@@ -51,6 +51,10 @@
         left = "no_op";
         right = "no_op";
 
+        space = {
+          q = ":buffer-close";
+        };
+
         # task file commands
         t = {
           t = ":insert-output printf -- '- [ ] '";
@@ -62,12 +66,6 @@
           ];
         };
 
-        space = {
-          q = ":buffer-close";
-        };
-
-        "C-S-f" = "global_search";
-        "C-S-k" = "code_action";
       };
     };
   };
