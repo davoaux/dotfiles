@@ -40,6 +40,9 @@ let
       modules = [
         ../home/home.nix
         ../home/${hostProfile}.nix
+      ]
+      ++ nixpkgs.lib.optionals (builtins.elem hostProfile [ "work-laptop" ]) [
+        self.inputs.homebrew.homeManagerModules.default
       ];
     };
 in

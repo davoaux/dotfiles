@@ -25,6 +25,9 @@
     helix.url = "github:helix-editor/helix";
     helix.inputs.nixpkgs.follows = "nixpkgs";
     helix.inputs.rust-overlay.follows = "fff/rust-overlay";
+
+    homebrew.url = "github:koalalorenzo/home-manager-brew";
+    homebrew.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

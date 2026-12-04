@@ -22,15 +22,17 @@
       };
 
       editor = {
+        auto-pairs = true;
         cursorline = false;
+        default-yank-register = "+";
+        file-explorer.git-ignore = true;
+        file-picker.git-ignore = true;
+        line-number = "absolute";
         mouse = true;
         scrolloff = 5;
-        line-number = "absolute";
-        true-color = true;
-        auto-pairs = true;
         search.smart-case = true;
         soft-wrap.enable = false;
-        default-yank-register = "+";
+        true-color = true;
 
         whitespace = {
           render = "none";

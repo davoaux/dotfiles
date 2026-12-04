@@ -170,16 +170,36 @@
         ]
       },
       "locked": {
-        "lastModified": 1796271879,
-        "narHash": "sha256-6Z1TGu7XPMSZEXnRZM9VyoWw6y3qiJp6RNUXbZVXj48=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2804134ce5809d705ea299e4f98ad4552b065788",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "homebrew": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796224789,
+        "narHash": "sha256-jPL459kFew1hqBJrR31bVslqasPPQxxFKVFnWZxzVkg=",
+        "owner": "koalalorenzo",
+        "repo": "home-manager-brew",
+        "rev": "a2e6a21b4162e434c4e2c630f004c15012c98264",
+        "type": "github"
+      },
+      "original": {
+        "owner": "koalalorenzo",
+        "repo": "home-manager-brew",
         "type": "github"
       }
     },
@@ -193,11 +213,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1796228076,
-        "narHash": "sha256-VmjLkxjpC5WDZUTiiKrlcMi6GQfKtS0uhcdm311QVrY=",
+        "lastModified": 1796329380,
+        "narHash": "sha256-1EucZyuO+EhI1OxoDvDJxL9dv7p+XvJdpcUV91kf5D8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d029fc76ac85d2ac50c66975edbc2bda5a76f36c",
+        "rev": "6a857f7c6d24407ac519eb96cbce9e198db4894b",
         "type": "github"
       },
       "original": {
@@ -213,11 +233,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796292337,
-        "narHash": "sha256-SAKHO9l+MDFGSGvpY/I1pMa6wVlvijdATSsZQbblA6I=",
+        "lastModified": 1796369940,
+        "narHash": "sha256-tMSqxXqBDyzEFbE9/qWkKsnRzdcTVVr+xMsDqN2YL7E=",
         "owner": "tw93",
         "repo": "Mole",
-        "rev": "d8550f8e6769b6d977f4f139caf5c77e2914b209",
+        "rev": "db8371d026440b141eecb8ebf4bffb42f0fcbce4",
         "type": "github"
       },
       "original": {
@@ -248,6 +268,7 @@
         "helix": "helix",
         "helix-vim": "helix-vim",
         "home-manager": "home-manager",
+        "homebrew": "homebrew",
         "llm-agents": "llm-agents",
         "mole": "mole",
         "nixpkgs": "nixpkgs"
