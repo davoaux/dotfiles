@@ -14,6 +14,18 @@ in
     };
     settings = {
       apiKeyHelper = "${brewPrefix}/bin/claude-nerd-completion";
+      editorMode = "vim";
+      extraKnownMarketplaces = {
+        claude-plugin-marketplace = {
+          source = {
+            source = "git";
+            url = "git@source.datanerd.us:commune/claude-plugin-marketplace.git";
+          };
+        };
+      };
+      enabledPlugins = {
+        "nr@claude-plugin-marketplace" = true;
+      };
     };
   };
 }
