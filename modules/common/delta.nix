@@ -1,9 +1,29 @@
-{ config, ... }:
+{ config, lib, ... }:
 
+let
+  delta = lib.getExe config.programs.delta.package;
+  deltaTui = "${delta} tui";
+in
 {
   programs.delta = {
     enable = true;
-    enableGitIntegration = true;
+
+    # Without disabling it we would be using plain delta instead of the tui
+    enableGitIntegration = false;
+  };
+
+  programs.git.settings = {
+    pager = {
+      blame = delta;
+      diff = deltaTui;
+      show = deltaTui;
+      log = deltaTui;
+    };
+
+    interactive.diffFilter = "${delta} --color-only";
+    sequence.editor = "${deltaTui} sequence-editor";
+
+    delta."mouse-support" = true;
   };
 
   # `theme` writes this file with delta's light/dark colors and matching

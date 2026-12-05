@@ -26,8 +26,11 @@ in
     ];
 
     sessionVariables = {
-      EDITOR = "nvim";
-      MANPAGER = "nvim +Man!";
+      EDITOR = "hx";
+
+      MANPAGER = "sh -c 'col -bx | hx'"; # col -bx strips overstrike/backspace formatting
+      MANROFFOPT = "-c"; # no color
+      MANWIDTH = "87";
     };
   };
 
