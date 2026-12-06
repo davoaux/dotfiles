@@ -43,6 +43,16 @@
         inputs = self.inputs;
       };
       inherit (lib) mkHome systems;
+
+      homeManagerApp =
+        system:
+        let
+          program = "${home-manager.packages.${system}.home-manager}/bin/home-manager";
+        in
+        {
+          type = "app";
+          inherit program;
+        };
     in
     {
       formatter = nixpkgs.lib.genAttrs systems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
@@ -50,5 +60,9 @@
         "K640XDJW5J" = mkHome "work-laptop";
         "flat" = mkHome "desktop";
       };
+      apps = nixpkgs.lib.genAttrs systems (system: {
+        home-manager = homeManagerApp system;
+        default = homeManagerApp system;
+      });
     };
 }
