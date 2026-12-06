@@ -50,9 +50,7 @@ let
   mkHome =
     hostProfile:
     let
-      profile =
-        profiles.${hostProfile}
-          or (throw "Unknown host profile: ${hostProfile}");
+      profile = profiles.${hostProfile} or (throw "Unknown host profile: ${hostProfile}");
     in
     home-manager.lib.homeManagerConfiguration {
       pkgs = pkgsFor.${profile.system};

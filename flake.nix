@@ -45,9 +45,7 @@
       inherit (lib) mkHome systems;
     in
     {
-      formatter = nixpkgs.lib.genAttrs systems (
-        system: nixpkgs.legacyPackages.${system}.nixfmt-tree
-      );
+      formatter = nixpkgs.lib.genAttrs systems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
       homeConfigurations = {
         "K640XDJW5J" = mkHome "work-laptop";
         "flat" = mkHome "desktop";

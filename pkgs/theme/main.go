@@ -94,22 +94,57 @@ func writeFile(path, content string) error {
 	return os.WriteFile(path, []byte(content), 0o644)
 }
 
-// writeModeFiles persists the selected mode and the theme-aware config
-// fragments consumed by Ghostty, delta and (indirectly) Helix.
-func writeModeFiles(mode string) error {
+type themeFile struct {
+	path    string
+	content string
+}
+
+// themeFiles returns the state and config files for mode. The mode file is
+// last so a failed config write does not leave the state claiming a mode whose
+// fragments were not applied.
+func themeFiles(mode string) []themeFile {
 	stateDir := filepath.Join(stateHome(), "theme")
-	confPath := filepath.Join(configHome(), "ghostty", "theme.conf")
-
-	if err := writeFile(filepath.Join(stateDir, "mode"), mode+"\n"); err != nil {
-		return err
+	return []themeFile{
+		{filepath.Join(configHome(), "ghostty", "theme.conf"), ghosttyConfig(mode)},
+		{filepath.Join(stateDir, "delta.gitconfig"), deltaConfig(mode)},
+		{filepath.Join(stateDir, "fzfrc"), fzfConfig(mode)},
+		{filepath.Join(stateDir, "mode"), mode + "\n"},
 	}
+}
 
-	conf := "# Managed by the `theme` command.\nwindow-theme = " + mode + "\n"
-	if err := writeFile(confPath, conf); err != nil {
-		return err
+// writeModeFiles persists the selected mode and the theme-aware config
+// fragments consumed by Ghostty, delta, fzf and (indirectly) Helix.
+func writeModeFiles(mode string) error {
+	for _, f := range themeFiles(mode) {
+		if err := writeFile(f.path, f.content); err != nil {
+			return fmt.Errorf("write %s: %w", f.path, err)
+		}
 	}
+	return nil
+}
 
-	return writeFile(filepath.Join(stateDir, "delta.gitconfig"), deltaConfig(mode))
+func ghosttyConfig(mode string) string {
+	return "# Managed by the `theme` command.\nwindow-theme = " + mode + "\n"
+}
+
+// fzfConfig returns default fzf options that match the selected Solarized
+// Ghostty theme. The file is loaded through FZF_DEFAULT_OPTS_FILE, so fzf
+// picks up the new colors on its next invocation.
+func fzfConfig(mode string) string {
+	if mode == "light" {
+		return fzfColors("#fdf6e3", "#eee8d5", "#657b83", "#586e75")
+	}
+	return fzfColors("#002b36", "#073642", "#839496", "#93a1a1")
+}
+
+func fzfColors(bg, bgPlus, fg, fgPlus string) string {
+	return fmt.Sprintf(
+		"--color=bg:%s,bg+:%s,fg:%s,fg+:%s\n"+
+			"--color=hl:#859900,hl+:#859900\n"+
+			"--color=info:#b58900,prompt:#268bd2,pointer:#cb4b16\n"+
+			"--color=marker:#d33682,spinner:#2aa198,header:#268bd2\n",
+		bg, bgPlus, fg, fgPlus,
+	)
 }
 
 // deltaConfig returns the git-config fragment that keeps delta's diff colors

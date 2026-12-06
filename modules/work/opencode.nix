@@ -1,4 +1,5 @@
-{ config, pkgs, ... }: {}
+{ config, pkgs, ... }:
+{ }
 
 # {
 #   home.sessionVariables.OPENCODE_CONFIG = "${config.home.homeDirectory}/.config/opencode/opencode-nix.jsonc";

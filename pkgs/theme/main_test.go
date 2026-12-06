@@ -57,6 +57,7 @@ func TestWriteModeFiles(t *testing.T) {
 
 	modePath := filepath.Join(stateHome, "theme", "mode")
 	deltaPath := filepath.Join(stateHome, "theme", "delta.gitconfig")
+	fzfPath := filepath.Join(stateHome, "theme", "fzfrc")
 	ghosttyPath := filepath.Join(configHome, "ghostty", "theme.conf")
 
 	for _, mode := range []string{"light", "dark"} {
@@ -69,6 +70,7 @@ func TestWriteModeFiles(t *testing.T) {
 			modePath:    mode + "\n",
 			ghosttyPath: wantGhostty,
 			deltaPath:   deltaConfig(mode),
+			fzfPath:     fzfConfig(mode),
 		}
 		for path, want := range checks {
 			got, err := os.ReadFile(path)
@@ -116,6 +118,35 @@ func TestDeltaConfig(t *testing.T) {
 		}
 		if strings.Contains(got, tt.notWant) {
 			t.Errorf("deltaConfig(%q) unexpectedly contains %q", tt.mode, tt.notWant)
+		}
+	}
+}
+
+func TestFzfConfig(t *testing.T) {
+	tests := []struct {
+		mode    string
+		want    string
+		notWant string
+	}{
+		{
+			mode:    "light",
+			want:    "bg:#fdf6e3,bg+:#eee8d5,fg:#657b83,fg+:#586e75",
+			notWant: "bg:#002b36",
+		},
+		{
+			mode:    "dark",
+			want:    "bg:#002b36,bg+:#073642,fg:#839496,fg+:#93a1a1",
+			notWant: "bg:#fdf6e3",
+		},
+	}
+
+	for _, tt := range tests {
+		got := fzfConfig(tt.mode)
+		if !strings.Contains(got, tt.want) {
+			t.Errorf("fzfConfig(%q) = %q, want it to contain %q", tt.mode, got, tt.want)
+		}
+		if strings.Contains(got, tt.notWant) {
+			t.Errorf("fzfConfig(%q) unexpectedly contains %q", tt.mode, tt.notWant)
 		}
 	}
 }

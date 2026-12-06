@@ -1,0 +1,14 @@
+# Nix build outputs
+result
+result-*
+
+# Development environments
+.direnv/
+.envrc
+
+# macOS metadata
+.DS_Store
+
+# Editor swap files
+*.swp
+*.swo
