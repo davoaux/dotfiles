@@ -23,7 +23,7 @@ in
       # file has been created.
       config-file = "?${themeFile}";
 
-      font-family = "Berkeley Mono";
+      font-family = "Ioskeley Mono Term";
       font-size = 14;
 
       # split navigation
