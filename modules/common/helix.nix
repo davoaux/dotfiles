@@ -11,6 +11,7 @@
       # language servers
       bash-language-server
       gopls
+      jdt-language-server
       lua-language-server
       nil
     ];
