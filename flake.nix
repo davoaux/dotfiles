@@ -7,8 +7,12 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    rust-overlay.url = "github:oxalica/rust-overlay";
+    rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
+
     fff.url = "github:dmtrKovalenko/fff";
     fff.inputs.nixpkgs.follows = "nixpkgs";
+    fff.inputs.rust-overlay.follows = "rust-overlay";
 
     mole.url = "github:tw93/Mole";
     mole.inputs.nixpkgs.follows = "nixpkgs";
@@ -24,7 +28,7 @@
     # tracking master.
     helix.url = "github:helix-editor/helix";
     helix.inputs.nixpkgs.follows = "nixpkgs";
-    helix.inputs.rust-overlay.follows = "fff/rust-overlay";
+    helix.inputs.rust-overlay.follows = "rust-overlay";
 
     homebrew.url = "github:koalalorenzo/home-manager-brew";
     homebrew.inputs.nixpkgs.follows = "nixpkgs";
