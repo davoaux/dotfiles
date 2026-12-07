@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Pre-push stdin has one line per ref: local-ref local-sha remote-ref remote-sha.
+# Skip the checks when the push only deletes remote refs.
+refs=()
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  refs+=("$local_sha")
+done
+
+if (( ${#refs[@]} > 0 )); then
+  only_deletes=true
+  for sha in "${refs[@]}"; do
+    if [[ ! "$sha" =~ ^0+$ ]]; then
+      only_deletes=false
+      break
+    fi
+  done
+  if $only_deletes; then
+    exit 0
+  fi
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "==> nix flake check"
+nix flake check
+
+echo "==> nix fmt -- --ci"
+nix fmt -- --ci
+
+# Build the current host's activation package. Remote CI builds the other
+# hosts on runners that match their architecture.
+host=$(hostname -s)
+
+echo "==> nix build .#homeConfigurations.${host}.activationPackage"
+nix build --no-link ".#homeConfigurations.${host}.activationPackage"
+
+echo
+echo "All pre-push checks passed."

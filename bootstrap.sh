@@ -10,4 +10,6 @@ if [[ ! -d ~/.dotfiles ]]; then
   git clone https://github.com/davoaux/dotfiles.git ~/.dotfiles
 fi
 
+git -C ~/.dotfiles config core.hooksPath .githooks
+
 echo "Bootstrap complete. Run 'nix run ~/.dotfiles -- switch --flake ~/.dotfiles#$(hostname -s)' to finish setup"

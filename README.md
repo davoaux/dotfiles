@@ -18,6 +18,16 @@ Then pick the profile that matches the machine and switch to it:
 nix run ~/.dotfiles#home-manager -- switch --flake ~/.dotfiles#flat
 ```
 
+## Checks
+
+This repository pushes directly to `main`, so local checks run before a push
+and a GitHub Actions workflow verifies every host afterwards. `.githooks/pre-push`
+runs `nix flake check`, `nix fmt -- --ci` and builds the current host's activation
+package (based on `hostname -s`), rejecting the push if any of them fail.
+
+The `check` workflow builds every host in `homeConfigurations` on a matching
+runner, covering hosts with architectures the local machine cannot build.
+
 ## Profiles
 
 Host-specific settings are split across two files:
