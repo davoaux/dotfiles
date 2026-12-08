@@ -44,7 +44,7 @@
     let
       lib = import ./lib {
         inherit nixpkgs home-manager;
-        inputs = self.inputs;
+        inherit (self) inputs;
       };
       inherit (lib) mkHome systems;
 

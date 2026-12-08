@@ -9,7 +9,7 @@ in
     "fonts"
     "ghostty"
     # "idea"
-    "work" # all files within the module except git.nix are commented out
+    "work"
   ];
 
   home = {

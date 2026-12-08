@@ -5,30 +5,34 @@ let
   deltaTui = "${delta} tui";
 in
 {
-  programs.delta = {
-    enable = true;
+  programs = {
+    delta = {
+      enable = true;
 
-    # Without disabling it we would be using plain delta instead of the tui
-    enableGitIntegration = false;
-  };
-
-  programs.git.settings = {
-    pager = {
-      blame = delta;
-      diff = deltaTui;
-      show = deltaTui;
-      log = deltaTui;
+      # Without disabling it we would be using plain delta instead of the tui
+      enableGitIntegration = false;
     };
 
-    interactive.diffFilter = "${delta} --color-only";
-    sequence.editor = "${deltaTui} sequence-editor";
+    git = {
+      settings = {
+        pager = {
+          blame = delta;
+          diff = deltaTui;
+          show = deltaTui;
+          log = deltaTui;
+        };
 
-    delta."mouse-support" = true;
+        interactive.diffFilter = "${delta} --color-only";
+        sequence.editor = "${deltaTui} sequence-editor";
+
+        delta."mouse-support" = true;
+      };
+
+      # `theme` writes this file with delta's light/dark colors and matching
+      # Solarized syntax theme. Git ignores the include until it exists.
+      includes = [
+        { path = "${config.xdg.stateHome}/theme/delta.gitconfig"; }
+      ];
+    };
   };
-
-  # `theme` writes this file with delta's light/dark colors and matching
-  # Solarized syntax theme. Git ignores the include until it exists.
-  programs.git.includes = [
-    { path = "${config.xdg.stateHome}/theme/delta.gitconfig"; }
-  ];
 }
