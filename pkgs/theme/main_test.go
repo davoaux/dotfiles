@@ -101,12 +101,12 @@ func TestDeltaConfig(t *testing.T) {
 	}{
 		{
 			mode:    "light",
-			want:    "[delta]\n\tlight = true\n\tsyntax-theme = Solarized (light)\n",
+			want:    "[delta]\n\tlight = true\n\tsyntax-theme = gruvbox-light\n",
 			notWant: "dark = true",
 		},
 		{
 			mode:    "dark",
-			want:    "[delta]\n\tdark = true\n\tsyntax-theme = Solarized (dark)\n",
+			want:    "[delta]\n\tdark = true\n\tsyntax-theme = gruvbox-dark\n",
 			notWant: "light = true",
 		},
 	}
@@ -130,13 +130,13 @@ func TestFzfConfig(t *testing.T) {
 	}{
 		{
 			mode:    "light",
-			want:    "bg:#fdf6e3,bg+:#eee8d5,fg:#657b83,fg+:#586e75",
-			notWant: "bg:#002b36",
+			want:    "bg:#fbf1c7,bg+:#ebdbb2,fg:#504945,fg+:#3c3836",
+			notWant: "bg:#282828",
 		},
 		{
 			mode:    "dark",
-			want:    "bg:#002b36,bg+:#073642,fg:#839496,fg+:#93a1a1",
-			notWant: "bg:#fdf6e3",
+			want:    "bg:#282828,bg+:#3c3836,fg:#ebdbb2,fg+:#d5c4a1",
+			notWant: "bg:#fbf1c7",
 		},
 	}
 

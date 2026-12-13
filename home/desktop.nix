@@ -8,7 +8,6 @@ in
     "ai"
     "fonts"
     "ghostty"
-    "idea"
   ];
 
   home = {

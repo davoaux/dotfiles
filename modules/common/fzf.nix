@@ -14,7 +14,7 @@ in
     enableZshIntegration = true;
   };
 
-  # `theme` writes Solarized light/dark colors to this file. fzf reads it on
+  # `theme` writes Gruvbox light/dark colors to this file. fzf reads it on
   # every launch, so existing shells follow a theme change without restarting.
   home.sessionVariables.FZF_DEFAULT_OPTS_FILE = "${themeDir}/fzfrc";
 

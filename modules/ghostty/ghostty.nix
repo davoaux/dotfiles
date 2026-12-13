@@ -13,7 +13,7 @@ in
     package = with pkgs; if stdenv.hostPlatform.isDarwin then ghostty-bin else ghostty;
 
     settings = {
-      theme = "light:iTerm2 Solarized Light,dark:iTerm2 Solarized Dark";
+      theme = "light:Gruvbox Light,dark:Gruvbox Dark";
 
       # theme.conf overrides this default setting
       window-theme = "dark";

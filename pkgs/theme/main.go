@@ -127,24 +127,27 @@ func ghosttyConfig(mode string) string {
 	return "# Managed by the `theme` command.\nwindow-theme = " + mode + "\n"
 }
 
-// fzfConfig returns default fzf options that match the selected Solarized
+const (
+	fzfGruvboxLight = `--color=bg:#fbf1c7,bg+:#ebdbb2,fg:#504945,fg+:#3c3836
+--color=hl:#79740e,hl+:#79740e
+--color=info:#b57614,prompt:#076678,pointer:#af3a03
+--color=marker:#8f3f71,spinner:#427b58,header:#076678
+`
+	fzfGruvboxDark = `--color=bg:#282828,bg+:#3c3836,fg:#ebdbb2,fg+:#d5c4a1
+--color=hl:#b8bb26,hl+:#b8bb26
+--color=info:#fabd2f,prompt:#83a598,pointer:#fe8019
+--color=marker:#d3869b,spinner:#8ec07c,header:#83a598
+`
+)
+
+// fzfConfig returns default fzf options that match the selected Gruvbox
 // Ghostty theme. The file is loaded through FZF_DEFAULT_OPTS_FILE, so fzf
 // picks up the new colors on its next invocation.
 func fzfConfig(mode string) string {
 	if mode == "light" {
-		return fzfColors("#fdf6e3", "#eee8d5", "#657b83", "#586e75")
+		return fzfGruvboxLight
 	}
-	return fzfColors("#002b36", "#073642", "#839496", "#93a1a1")
-}
-
-func fzfColors(bg, bgPlus, fg, fgPlus string) string {
-	return fmt.Sprintf(
-		"--color=bg:%s,bg+:%s,fg:%s,fg+:%s\n"+
-			"--color=hl:#859900,hl+:#859900\n"+
-			"--color=info:#b58900,prompt:#268bd2,pointer:#cb4b16\n"+
-			"--color=marker:#d33682,spinner:#2aa198,header:#268bd2\n",
-		bg, bgPlus, fg, fgPlus,
-	)
+	return fzfGruvboxDark
 }
 
 // deltaConfig returns the git-config fragment that keeps delta's diff colors
@@ -152,9 +155,9 @@ func fzfColors(bg, bgPlus, fg, fgPlus string) string {
 // it through an [include] configured by modules/common/delta.nix.
 func deltaConfig(mode string) string {
 	if mode == "light" {
-		return "[delta]\n\tlight = true\n\tsyntax-theme = Solarized (light)\n"
+		return "[delta]\n\tlight = true\n\tsyntax-theme = gruvbox-light\n"
 	}
-	return "[delta]\n\tdark = true\n\tsyntax-theme = Solarized (dark)\n"
+	return "[delta]\n\tdark = true\n\tsyntax-theme = gruvbox-dark\n"
 }
 
 // reloadGhostty asks every running Ghostty process to re-read its config.

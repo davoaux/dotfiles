@@ -29,7 +29,7 @@ in
       };
 
       # `theme` writes this file with delta's light/dark colors and matching
-      # Solarized syntax theme. Git ignores the include until it exists.
+      # Gruvbox syntax theme. Git ignores the include until it exists.
       includes = [
         { path = "${config.xdg.stateHome}/theme/delta.gitconfig"; }
       ];

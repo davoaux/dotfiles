@@ -18,8 +18,8 @@
 
     settings = {
       theme = {
-        light = "solarized_light";
-        dark = "solarized_dark";
+        light = "gruvbox_light";
+        dark = "gruvbox";
       };
 
       editor = {
