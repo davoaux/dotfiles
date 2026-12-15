@@ -6,7 +6,7 @@ in
 {
   programs.ghostty = {
     enable = true;
-    enableZshIntegration = true;
+    enableFishIntegration = true;
 
     # It's not currently possible to build Ghostty with Nix on macOS due to
     # missing Swift 6 and xcodebuild support in the Nix ecosystem.

@@ -11,7 +11,7 @@ in
 {
   programs.fzf = {
     enable = true;
-    enableZshIntegration = true;
+    enableFishIntegration = true;
   };
 
   # `theme` writes Gruvbox light/dark colors to this file. fzf reads it on
