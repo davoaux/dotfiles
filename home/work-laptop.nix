@@ -8,7 +8,7 @@ in
   imports = utils.modulesFrom [
     "fonts"
     "ghostty"
-    # "idea"
+    "idea"
     "work"
   ];
 
@@ -18,7 +18,7 @@ in
     packages = with pkgs; [
       gh
       nodejs
-      temurin-bin-17 # should be replced with https://github.com/nix-community/nix-direnv
+      temurin-bin-21 # should be replced with https://github.com/nix-community/nix-direnv
     ];
 
     sessionVariables = {
@@ -32,7 +32,7 @@ in
       SSL_CERT_FILE = cfBundle;
       GIT_SSL_CAINFO = cfBundle;
 
-      JAVA_HOME = "${pkgs.temurin-bin-17}";
+      JAVA_HOME = "${pkgs.temurin-bin-21}";
     };
   };
 }

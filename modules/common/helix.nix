@@ -29,6 +29,7 @@
         file-explorer.git-ignore = true;
         file-picker.git-ignore = true;
         line-number = "absolute";
+        lsp.display-progress-messages = true;
         mouse = true;
         scrolloff = 5;
         search.smart-case = true;
@@ -48,6 +49,7 @@
 
       keys.normal = {
         "F5" = ":toggle-option whitespace.render all none";
+        "F4" = ":toggle-option soft-wrap.enable";
 
         up = "no_op";
         down = "no_op";

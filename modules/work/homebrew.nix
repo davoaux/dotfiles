@@ -27,8 +27,8 @@ in
       }
     ];
     formulae = [
-      "newrelic/commune/newrelic-vault"
       "newrelic/commune/claude-nerd-completion"
+      "newrelic/commune/newrelic-vault"
     ];
   };
 }

@@ -2,14 +2,24 @@
 
 let
   brewPrefix = "/opt/homebrew";
+  codegraph = pkgs.llm-agents.codegraph;
 in
 {
+  home.packages = [ codegraph ];
+
   programs.claude-code = {
     enable = true;
     package = pkgs.llm-agents.claude-code;
     mcpServers = {
       fff = {
         command = "${pkgs.fff-mcp}/bin/fff-mcp";
+      };
+      codegraph = {
+        command = "${codegraph}/bin/codegraph";
+        args = [
+          "serve"
+          "--mcp"
+        ];
       };
     };
     settings = {
