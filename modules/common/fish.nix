@@ -11,10 +11,7 @@ let
   pure = pkgs.fishPlugins.pure;
   autopair = pkgs.fishPlugins.autopair;
 
-  projectsDirs = lib.escapeShellArgs (
-    [ "${homeDir}/Development" ]
-    ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin "${homeDir}/IdeaProjects"
-  );
+  projectsDirs = lib.escapeShellArgs ([ "${homeDir}/Development" ]);
 in
 {
   programs.fish = {
