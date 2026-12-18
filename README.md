@@ -12,11 +12,43 @@ instructions to finish setting up the system.
 curl -fsSL https://raw.githubusercontent.com/davoaux/dotfiles/refs/heads/main/bootstrap.sh | bash
 ```
 
-Then pick the profile that matches the machine and switch to it:
+Apply the [manual steps](#manual-steps) that the machine needs, then pick the
+profile that matches the machine and switch to it:
 
 ```
 nix run ~/.dotfiles#home-manager -- switch --flake ~/.dotfiles#flat
 ```
+
+## Manual steps
+
+`home-manager switch` cannot change root-owned system files. Each step below is run once per machine with `sudo`.
+
+### Binary cache for `llm-agents.nix`
+
+Numtide CI builds the packages under `pkgs.llm-agents.*` daily and pushes them to
+`https://cache.numtide.com` ([source](https://github.com/numtide/llm-agents.nix#binary-cache)).
+Without the cache, nix compiles them locally. Some do not compile on the work laptop:
+`herdr-app` fetches its Zig dependencies over TLS, and Zig does not accept the
+Cloudflare Gateway certificate (`TlsInitializationFailed`).
+
+The cache has to be configured system-wide. `trusted-users` is `root`, so the daemon
+ignores substituters and keys that come from a flake's `nixConfig`, `--option` or
+`~/.config/nix/nix.conf` (`ignoring untrusted substituter`).
+
+Determinate Nix reads local settings from `/etc/nix/nix.custom.conf`:
+
+```
+grep -q cache.numtide.com /etc/nix/nix.custom.conf || sudo tee -a /etc/nix/nix.custom.conf <<'EOF'
+extra-substituters = https://cache.numtide.com
+extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+EOF
+sudo launchctl kickstart -k system/systems.determinate.nix-daemon   # macOS
+sudo systemctl restart nix-daemon                                   # Linux
+```
+
+`nix config show | grep numtide` lists both settings once the daemon has reloaded.
+An `llm-agents` package that compiles instead of downloading means this step is
+missing on the machine. To remove it, delete the two lines and restart the daemon.
 
 ## Checks
 

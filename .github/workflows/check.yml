@@ -35,4 +35,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v30
+        with:
+          # Same cache as the README's manual step: llm-agents packages download instead of compiling.
+          extra_nix_config: |
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
       - run: nix build --no-link .#homeConfigurations.${{ matrix.host }}.activationPackage

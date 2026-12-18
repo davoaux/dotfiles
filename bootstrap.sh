@@ -12,4 +12,4 @@ fi
 
 git -C ~/.dotfiles config core.hooksPath .githooks
 
-echo "Bootstrap complete. Run 'nix run ~/.dotfiles -- switch --flake ~/.dotfiles#$(hostname -s)' to finish setup"
+echo "Bootstrap complete. Apply the manual steps in ~/.dotfiles/README.md if the machine needs them, then run 'nix run ~/.dotfiles -- switch --flake ~/.dotfiles#$(hostname -s)' to finish setup"
